@@ -1,7 +1,6 @@
 #include "small_os_typedef.h"
 #include "small_os_log.h"
 #include "small_os_time.h"
-#include "hlxd_uart.h"
 #include <string.h>
 #include <stdio.h>
 #define SMALL_OS_LOG_CUR_LVL_  LOG_LVL_DEBUG
