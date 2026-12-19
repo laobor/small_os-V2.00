@@ -20,7 +20,7 @@ by laoqiuyi 2020 05 04 //ÀÍÇïÒâ
  volatile uint8 __attribute__ ((aligned(8)))  g_os_set_tbl_true[8];//   = {0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80}; 
  volatile uint8 __attribute__ ((aligned(8)))  g_os_set_tbl_false[8];//   = {0xFE, 0xFD, 0xFB, 0xF7, 0xEF, 0xDF, 0xBF, 0x7F}; 
  volatile uint8 __attribute__ ((aligned(8))) g_os_press_table[_OS_PRESS_COUNTS];//={0,0,0,0,0,0};
-
+uint8  g_set_max_task;
 //uint32 *samll_os_task_stacks[MAX_LEVEL];
 uint32 __attribute__ ((aligned(8))) * g_small_os_tasks[SMALL_OS_TASK_NUMBERS];
  
@@ -41,6 +41,10 @@ uint32 *    g_small_os_pNextTCB = NULL;
 
 void small_os_idle(uint8 *buf);
 /////////////////////////////////////////////////////////////////////
+void samll_os_set_max_task(uint8 max)
+{
+	g_set_max_task =(max>SMALL_OS_TASK_NUMBERS)?SMALL_OS_TASK_NUMBERS:max;
+}
 void small_os_suspend(uint8 level)//¹ÒÆð
 {
 	uint8 x=0,y=0;
@@ -303,8 +307,7 @@ void small_os_idle(uint8 *buf)
 void small_idle(uint8 *buf)
 {
   int id=0;
-  
-	for(id=0;id<SMALL_OS_TASK_NUMBERS;id++)
+	for(id=0;id<g_set_max_task;id++)
 	{
 		if(g_small_task[id].active)
 		{
@@ -329,7 +332,8 @@ void small_idle(uint8 *buf)
 		
 			
 	}
- 
+	g_small_task[MAX_LEVEL-1].remaining_runs = 1;
+	small_os_ready(MAX_LEVEL-1);
 //	printf("small_idle");
  
 }

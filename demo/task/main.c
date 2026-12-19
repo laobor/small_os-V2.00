@@ -14,11 +14,16 @@ void system_clock_init(void);
  
 typedef enum
 {
-  TASK_ID1 =10,
-  TASK_ID2 =13,
-  TASK_ID3 =14,
-  TASK_ID4 =15,
-  TASK_ID5 =17
+ 
+  TASK_SYSTEM_ID=0,
+  TASK_IDL_ID =1,
+  TASK_ID1 =2,
+  TASK_ID2 =3,
+  TASK_ID3 =4,
+  TASK_ID4 =5,
+  TASK_ID5 =6,
+  TASK_SET_MAX_ID
+
 }Task_Levl_Id;
 
  

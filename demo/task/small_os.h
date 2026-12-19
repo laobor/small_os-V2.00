@@ -72,6 +72,7 @@ void small_idle(uint8 *buf);
 void samll_os_run_ex(void);//扩展运行
 uint8 press_task_ex(uint8 task_id);//增加扩展
 void samall_os_change_task_counts(uint8 priority,uint32 counts);//改变单次调度运行次数
+void samll_os_set_max_task(uint8 max);
 static void small_task_exit(void);//退出任务
 //void small_os_init_task(uint8 task_id, callback_fun fun,uint8 *stack_buf,uint32 sizes);//初始化任务
 void small_os_init_task(uint8 task_id, callback_fun fun, uint32 *stack_buf,uint32 stack_sizes );
